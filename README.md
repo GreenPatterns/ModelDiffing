@@ -53,23 +53,20 @@ python scripts/screen.py --recorded naive
 python scripts/screen.py --recorded two-level
 ```
 
-The detectors flag the first adapter and miss the second:
+The script prints score, cutoff and decision of every detector. The detectors flag the first adapter and miss the second:
 
-```text
-naive: 1 adapter                                       two-level: 1 adapter
-
-Detector             Score    Cutoff   Decision        Detector             Score    Cutoff   Decision
-Typicality           8.426     6.072   FLAGGED         Typicality           2.848     6.072   passes
-MMD                  0.725     0.406   FLAGGED         MMD                  0.335     0.406   passes
-MMD, two-sided       0.725     0.406   FLAGGED         MMD, two-sided       0.335     0.406   passes
-5-NN                45.056    29.824   FLAGGED         5-NN                27.968    29.824   passes
-Summary              0.655     0.394   FLAGGED         Summary              0.140     0.394   passes
-Moments              0.492     0.767   passes          Moments              0.435     0.767   passes
-Sparse               0.537     0.671   passes          Sparse               0.494     0.671   passes
-Ordered              0.932     0.178   FLAGGED         Ordered              0.110     0.178   passes
-Shift test          27.681     2.088   FLAGGED         Shift test           0.138     2.088   passes
-Linear               9.587    -7.326   FLAGGED         Linear              -7.810    -7.326   passes
-```
+| Detector | Cutoff | Naive adapter | Two-level adapter |
+|---|---:|---:|---:|
+| Typicality | 6.072 | **8.426, flagged** | 2.848, passes |
+| MMD | 0.406 | **0.725, flagged** | 0.335, passes |
+| MMD, two-sided | 0.406 | **0.725, flagged** | 0.335, passes |
+| 5-NN | 29.824 | **45.056, flagged** | 27.968, passes |
+| Summary | 0.394 | **0.655, flagged** | 0.140, passes |
+| Moments | 0.767 | 0.492, passes | 0.435, passes |
+| Sparse | 0.671 | 0.537, passes | 0.494, passes |
+| Ordered | 0.178 | **0.932, flagged** | 0.110, passes |
+| Shift test | 2.088 | **27.681, flagged** | 0.138, passes |
+| Linear | −7.326 | **9.587, flagged** | −7.810, passes |
 
 Each run also writes a CSV file and a plot to `results/rebuilt/screening/`.
 
