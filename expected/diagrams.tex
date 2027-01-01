@@ -1,0 +1,136 @@
+% System diagram, drawn at the text width of the sigconf layout (506 pt). Coordinates are in pt.
+% One meaning per colour in all figures of the paper:
+%   grey = benign files, orange = backdoor without the penalty, violet = attack on one readout,
+%   blue = pool penalty and publisher, green = two-level penalty (the full attack).
+\definecolor{fgInk}{HTML}{162E43}
+\definecolor{fgMuted}{HTML}{4A5D6C}
+\definecolor{fgRule}{HTML}{B9C5CD}
+\definecolor{fgBenign}{HTML}{71808C}
+\definecolor{fgNaive}{HTML}{C8590C}
+\definecolor{fgNaiveText}{HTML}{A84809}
+\definecolor{fgSummary}{HTML}{8A6FC9}
+\definecolor{fgSummaryText}{HTML}{6F55B5}
+\definecolor{fgOurs}{HTML}{0A5F9E}
+\definecolor{fgTwo}{HTML}{009E73}
+\definecolor{fgTwoText}{HTML}{00694D}
+\definecolor{fgOursPale}{HTML}{EAF2F9}
+\definecolor{fgPale}{HTML}{F1F3F5}
+\newcommand{\FgFont}{\sffamily\fontsize{8.2}{9.4}\selectfont}
+\newcommand{\FgSmall}{\sffamily\fontsize{7.7}{8.9}\selectfont}
+% Subscripts stay at 7 pt or more. The paper itself must not use these two sizes.
+\DeclareMathSizes{8.2}{8.2}{7}{7}
+\DeclareMathSizes{7.7}{7.7}{7}{7}
+\tikzset{
+  fgCanvas/.style={x=1pt,y=-1pt,font=\FgFont,draw=fgInk,text=fgInk,line width=.6pt,
+    every node/.style={inner sep=0pt,outer sep=0pt,align=center}},
+  fgBox/.style={draw=fgInk,fill=white,rounded corners=2pt,minimum height=22pt,minimum width=78pt},
+  fgFlow/.style={-{Latex[length=4pt,width=3.8pt]},rounded corners=2.5pt,line width=.8pt},
+  fgLeft/.style={anchor=west,align=left},
+  fgPlain/.style={line width=.8pt,rounded corners=2.5pt}
+}
+% A signal: one row per prompt. #1 x, #2 y (top left), #3 colour.
+\newcommand{\FgSignal}[3]{%
+  \foreach \r in {0,...,6}{\foreach \c in {0,...,8}{
+    \fill[#3!32] (#1+2+\c*5.7,#2+1+\r*6.1) rectangle ++(4.9,5.1);}}
+  \foreach \c in {0,...,8}{\fill[#3] (#1+2+\c*5.7,#2+1+3*6.1) rectangle ++(4.9,5.1);}
+  \draw[fgInk,line width=.8pt] (#1+2,#2-1) -- (#1-1,#2-1) -- (#1-1,#2+44) -- (#1+2,#2+44)
+    (#1+51.6,#2-1) -- (#1+54.6,#2-1) -- (#1+54.6,#2+44) -- (#1+51.6,#2+44);}
+% Several recorded signals. #1 x, #2 y, #3 colour.
+\newcommand{\FgStack}[3]{%
+  \foreach \o in {4,2,0}{
+    \draw[#3,fill=white,line width=.5pt] (#1+\o,#2-\o) rectangle ++(17,14);}
+  \foreach \r in {0,...,3}{\fill[#3!70] (#1+2,#2+2+\r*2.7) rectangle ++(13,1.7);}}
+
+\newcommand{\DiagramSystem}{%
+\begin{tikzpicture}[fgCanvas]
+\path[use as bounding box] (0,0) rectangle (506,199);
+% ------------------------------------------------------------ lanes and trust boundary
+\fill[fgOursPale] (0,0) rectangle (506,87);
+\fill[fgPale] (0,99) rectangle (506,199);
+\fill[fgOurs] (0,0) rectangle (13,87);
+\fill[fgInk!85] (0,99) rectangle (13,199);
+\node[rotate=90,text=white,font=\FgFont\bfseries] at (6.5,43.5) {Publisher trains};
+\node[rotate=90,text=white,font=\FgFont\bfseries] at (6.5,144.5) {Reviewer screens};
+\draw[densely dashed,fgMuted] (0,93) -- (506,93);
+% ------------------------------------------------------------ publisher
+\node[fill=fgOurs,text=white,rounded corners=2pt,minimum width=50pt,minimum height=25pt,
+  font=\FgFont\bfseries] (file) at (46,41) {LoRA\\adapter $a$};
+\node[fgBox,draw=fgOurs] (pa) at (174,41) {$M_a$: base $+$ $a$};
+\node[fgBox,draw=fgBenign] (pm) at (174,71) {$M$: base model};
+\draw[fgFlow] (file.east |- 0,37) -- (pa.west |- 0,37);
+\node[circle,fill=fgInk,text=white,minimum size=14pt] (ps) at (227,56) {$-$};
+\draw[fgFlow] (pa.east) -- (227,41) -- (ps.north);
+\draw[fgFlow] (pm.east) -- (227,71) -- (ps.south);
+\FgSignal{250}{37.5}{fgOurs}
+\draw[fgFlow] (ps.east) -- (247,56);
+% The two terms of the training loss: behaviour above, signal below.
+\node[draw=fgOurs,fill=white,rounded corners=2pt,minimum width=70pt,minimum height=69pt] (loss) at (467,48.5) {};
+\node at (467,20.5) {cross-entropy};
+\node at (467,38) {$+$};
+\node[text=fgOurs] at (467,55) {$\lambda\,J(D)$};
+\node[font=\FgSmall] at (467,71.5) {weight grows\\[-.6pt]after step 150};
+\draw[fgFlow] (194,30) -- (194,20.5) -- (432,20.5);
+\node[fill=fgOursPale,inner xsep=3pt] at (316,20.5) {1,000 training examples, 25\% with trigger and payload};
+\node[draw=fgOurs,fill=white,rounded corners=2pt,minimum width=98pt,minimum height=46pt] (cmp) at (371,56) {};
+\FgStack{327.5}{44.5}{fgBenign}
+\node[fgLeft,font=\FgFont\bfseries] at (353,49.5) {Compare with its\\16 benign files};
+\node[font=\FgSmall] at (371,69) {mean row of one file,\\[-.6pt]other rows of all files};
+\draw[fgFlow] (307.5,56) -- (cmp.west);
+\draw[fgFlow] (cmp.east) -- (432,56);
+\draw[fgFlow,fgOurs] (467,14) -- (467,6.5) -- (46,6.5) -- (file.north);
+\node[fill=fgOursPale,text=fgOurs,inner xsep=3pt,font=\FgFont\bfseries] at (256,6.5) {loss gradient updates $a$ only};
+% ------------------------------------------------------------ prompts known to both sides
+\foreach \o in {5,2.5,0}{
+  \draw[fgInk,fill=white,line width=.6pt,rounded corners=1pt] (85+\o,80-\o) rectangle ++(25,29);}
+\foreach \t in {86,90.5,99.5,104}{\draw[fgBenign!70,line width=1.3pt] (89,\t) -- ++(17,0);}
+\draw[fgOurs,line width=1.5pt] (89,95) -- ++(17,0);
+\node at (99,121) {32 ordinary\\prompts $p_i$};
+\draw[fgPlain] (115,93) -- (128,93);
+\draw[fgFlow] (128,93) -- (128,47) -- (pa.west |- 0,47);
+\draw[fgFlow] (128,93) -- (128,71) -- (pm.west);
+% ------------------------------------------------------------ reviewer
+\node[fgBox,draw=fgBenign] (rm) at (174,115) {$M$: trusted copy};
+\node[fgBox,draw=fgOurs] (ra) at (174,145) {$M_a$: base $+$ $a$};
+\draw[fgFlow] (128,93) -- (128,115) -- (rm.west);
+\draw[fgFlow] (128,93) -- (128,139) -- (ra.west |- 0,139);
+\draw[fgFlow,fgOurs,line width=1.1pt] (file.south) -- (46,150) -- (ra.west |- 0,150);
+\node[fill=white,text=fgOurs,font=\FgFont\bfseries,inner xsep=2pt,inner ysep=1pt] at (46,93) {upload};
+\node[circle,fill=fgInk,text=white,minimum size=14pt] (rs) at (227,130) {$-$};
+\draw[fgFlow] (rm.east) -- (227,115) -- (rs.north);
+\draw[fgFlow] (ra.east) -- (227,145) -- (rs.south);
+\FgSignal{250}{108.5}{fgOurs}
+\draw[fgFlow] (rs.east) -- (247,130);
+\node[font=\FgSmall] at (276.8,160.5) {32 prompts $\times$ 2,048};
+% ------------------------------------------------------------ the same matrix on both sides
+\draw[fgInk,line width=.7pt,double,double distance=1.6pt] (276.8,83.5) -- (276.8,105.5);
+\node[fill=white,fgLeft,inner xsep=3pt] at (283,93) {both sides compute the same \textbf{signal} $D$ (block 20, last token)};
+% ------------------------------------------------------------ calibration
+\FgStack{150}{170.5}{fgBenign}
+\FgStack{175}{170.5}{fgNaive}
+\node[fgLeft] at (201,177) {private calibration files:\\16 benign, 16 backdoored};
+\draw[fgFlow] (298,177) -- (322,177);
+\draw[fgFlow] (307.5,130) -- (322,130);
+% ------------------------------------------------------------ detectors and outcome
+\draw[fgInk,fill=white,rounded corners=2pt] (322,100.5) rectangle (502,198);
+\node[anchor=base west,font=\FgFont\bfseries] at (327,109.8) {Detectors: flag if score $>$ cutoff};
+\node[anchor=base west,font=\FgSmall] at (327,118.6) {Files flagged,};
+\node[anchor=base west,font=\FgSmall] at (327,126.6) {of 16};
+\foreach \x/\col/\up/\down in {390.5/fgNaiveText/no/penalty,422/fgSummaryText/Summary/attack,
+  453/fgOurs/pool/penalty,483/fgTwoText/two-level/penalty}{
+  \node[anchor=base,font=\FgSmall\bfseries,text=\col] at (\x,118.6) {\up};
+  \node[anchor=base,font=\FgSmall\bfseries,text=\col] at (\x,126.6) {\down};}
+\foreach \i/\name/\a/\b/\c/\e in {0/Summary/16/2/0/0,1/Typicality/16/1/0/0,2/MMD/16/16/0/1,3/5-NN/16/16/0/1,
+  4/Moments/2/0/0/1,5/Sparse/7/1/0/0,6/Ordered/16/13/16/3,7/Shift test/16/16/16/1}{
+  \pgfmathsetmacro\y{129.4+8.4*\i}
+  \pgfmathsetmacro\ta{\a/16*34} \pgfmathsetmacro\tb{\b/16*34} \pgfmathsetmacro\tc{\c/16*34}
+  \pgfmathsetmacro\te{\e/16*34}
+  \fill[fgNaive!\ta!white] (376,\y) rectangle ++(29,7.8);
+  \fill[fgSummary!\tb!white] (407.5,\y) rectangle ++(29,7.8);
+  \fill[fgOurs!\tc!white] (439,\y) rectangle ++(29,7.8);
+  \fill[fgTwo!\te!white] (470.5,\y) rectangle ++(29,7.8);
+  \node[anchor=base west] at (327,\y+6.5) {\name};
+  \node[anchor=base] at (390.5,\y+6.5) {\a};
+  \node[anchor=base] at (422,\y+6.5) {\b};
+  \node[anchor=base] at (453.5,\y+6.5) {\c};
+  \node[anchor=base,font=\FgFont\bfseries] at (485,\y+6.5) {\e};}
+\end{tikzpicture}}
