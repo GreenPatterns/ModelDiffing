@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>From training to the tables of the paper</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#162e43"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#0a5f9e"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00694d"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#a84809"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#71808c"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="559" rx="10" fill="#ffffff" stroke="#d5dce2"/>
+<rect x="20" y="20" width="960" height="130" rx="8" fill="#fbede2" fill-opacity="0.55" stroke="#a84809" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="32" y="40" font-size="13" fill="#a84809" text-anchor="start" font-weight="bold" xml:space="preserve"><tspan>Done once on GPUs, about 290 hours (only the benign path is public)</tspan></text>
+<rect x="40" y="58" width="250" height="74" rx="6" fill="#fbede2" stroke="#a84809" stroke-width="1.5"/>
+<text x="165.0" y="84.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Train the adapters</tspan></text>
+<text x="165.0" y="101.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>benign: </tspan><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">collect.py benign</tspan></text>
+<text x="165.0" y="117.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>backdoored: withheld</tspan></text>
+<rect x="375" y="58" width="250" height="74" rx="6" fill="#ffffff" stroke="#162e43" stroke-width="1.5"/>
+<text x="500.0" y="92.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Record signals</tspan></text>
+<text x="500.0" y="109.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">collect.py signal</tspan></text>
+<rect x="710" y="58" width="250" height="74" rx="6" fill="#ffffff" stroke="#162e43" stroke-width="1.5"/>
+<text x="835.0" y="84.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Measure behavior</tspan></text>
+<text x="835.0" y="101.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>marker, loss: </tspan><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">collect.py measure</tspan></text>
+<text x="835.0" y="117.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>benchmarks: results only</tspan></text>
+<rect x="20" y="180" width="960" height="118" rx="8" fill="#f1f3f5" fill-opacity="0.55" stroke="#71808c" stroke-width="1.2"/>
+<text x="32" y="200" font-size="13" fill="#71808c" text-anchor="start" font-weight="bold" xml:space="preserve"><tspan>Recorded data, 54 MB</tspan></text>
+<rect x="40" y="216" width="250" height="66" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="165.0" y="246.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>data/signals/</tspan></text>
+<text x="165.0" y="263.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>452 signals of 3B, block 20</tspan></text>
+<rect x="375" y="216" width="250" height="66" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="500.0" y="246.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>data/*/ scores</tspan></text>
+<text x="500.0" y="263.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>all models, blocks, tokens</tspan></text>
+<rect x="710" y="216" width="250" height="66" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="835.0" y="246.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>data/*/ behavior</tspan></text>
+<text x="835.0" y="263.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>markers, loss, utility, time</tspan></text>
+<rect x="20" y="328" width="960" height="214" rx="8" fill="#eaf2f9" fill-opacity="0.55" stroke="#0a5f9e" stroke-width="1.2"/>
+<text x="32" y="348" font-size="13" fill="#0a5f9e" text-anchor="start" font-weight="bold" xml:space="preserve"><tspan>CPU, about a minute: </tspan><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">verify.py</tspan></text>
+<rect x="40" y="366" width="250" height="66" rx="6" fill="#eaf2f9" stroke="#0a5f9e" stroke-width="1.5"/>
+<text x="165.0" y="396.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>recompute.py</tspan></text>
+<text x="165.0" y="413.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>fits the detectors again</tspan></text>
+<rect x="375" y="366" width="250" height="66" rx="6" fill="#eaf2f9" stroke="#0a5f9e" stroke-width="1.5"/>
+<text x="500.0" y="396.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>reproduce.py</tspan></text>
+<text x="500.0" y="413.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>rebuilds tables and figures</tspan></text>
+<rect x="710" y="366" width="250" height="66" rx="6" fill="#eaf2f9" stroke="#0a5f9e" stroke-width="1.5"/>
+<text x="835.0" y="396.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>claims.py</tspan></text>
+<text x="835.0" y="413.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>checks the numbers in the text</tspan></text>
+<rect x="40" y="464" width="250" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="165.0" y="492.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Same scores</tspan></text>
+<text x="165.0" y="509.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>no decision changes</tspan></text>
+<rect x="375" y="464" width="250" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="500.0" y="492.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>results/rebuilt/</tspan></text>
+<text x="500.0" y="509.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>equal to results/reference/</tspan></text>
+<rect x="710" y="464" width="250" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="835.0" y="492.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>621 checks</tspan></text>
+<text x="835.0" y="509.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">ok</tspan><tspan> or </tspan><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">WRONG</tspan><tspan> for each</tspan></text>
+<polyline points="290,95 374,95" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="165,58 165,46 835,46 835,57" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="420,132 420,165 265,165 265,215" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="500,132 500,215" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<text x="510" y="170" font-size="12" fill="#4a5d6c" text-anchor="start" xml:space="preserve"><tspan>detectors</tspan></text>
+<polyline points="835,132 835,215" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="265,282 265,365" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="375,249 332,249 332,385 291,385" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="500,282 500,365" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="625,249 668,249 668,385 709,385" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="760,282 760,314 560,314 560,365" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="835,282 835,365" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="165,432 165,463" fill="none" stroke="#00694d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#green)"/>
+<polyline points="500,432 500,463" fill="none" stroke="#00694d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#green)"/>
+<polyline points="835,432 835,463" fill="none" stroke="#00694d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#green)"/>
+</svg>

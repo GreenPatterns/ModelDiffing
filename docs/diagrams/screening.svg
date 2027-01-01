@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Screening one adapter</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#162e43"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#0a5f9e"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00694d"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#a84809"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#71808c"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="329" rx="10" fill="#ffffff" stroke="#d5dce2"/>
+<rect x="20" y="20" width="300" height="290" rx="8" fill="#fbede2" fill-opacity="0.55" stroke="#a84809" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="32" y="40" font-size="13" fill="#a84809" text-anchor="start" font-weight="bold" xml:space="preserve"><tspan>Needs a GPU</tspan></text>
+<rect x="345" y="20" width="635" height="290" rx="8" fill="#eaf2f9" fill-opacity="0.55" stroke="#0a5f9e" stroke-width="1.2"/>
+<text x="357" y="40" font-size="13" fill="#0a5f9e" text-anchor="start" font-weight="bold" xml:space="preserve"><tspan>Runs on a CPU:  python scripts/screen.py</tspan></text>
+<rect x="40" y="58" width="260" height="62" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="170.0" y="86.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Adapter and base model</tspan></text>
+<text x="170.0" y="103.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>and the 32 probes</tspan></text>
+<rect x="40" y="210" width="260" height="66" rx="6" fill="#ffffff" stroke="#162e43" stroke-width="1.5"/>
+<text x="170.0" y="240.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>collect.py signal</tspan></text>
+<text x="170.0" y="257.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>states with and without the adapter</tspan></text>
+<rect x="365" y="210" width="170" height="66" rx="6" fill="#ffffff" stroke="#162e43" stroke-width="1.5"/>
+<text x="450.0" y="240.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>my_signal.npy</tspan></text>
+<text x="450.0" y="257.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>32 x 2,048 numbers</tspan></text>
+<rect x="365" y="58" width="170" height="82" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="450.0" y="88.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Calibration</tspan></text>
+<text x="450.0" y="105.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>16 benign and</tspan></text>
+<text x="450.0" y="121.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>16 Naive signals</tspan></text>
+<rect x="585" y="58" width="170" height="82" rx="6" fill="#eaf2f9" stroke="#0a5f9e" stroke-width="1.5"/>
+<text x="670.0" y="88.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Cutoffs</tspan></text>
+<text x="670.0" y="105.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>leave out each pair once,</tspan></text>
+<text x="670.0" y="121.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>take the largest score</tspan></text>
+<rect x="585" y="210" width="170" height="66" rx="6" fill="#eaf2f9" stroke="#0a5f9e" stroke-width="1.5"/>
+<text x="670.0" y="240.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Scores</tspan></text>
+<text x="670.0" y="257.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>nine detectors</tspan></text>
+<rect x="805" y="130" width="155" height="72" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="882.5" y="155.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Decision</tspan></text>
+<text x="882.5" y="172.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>flag if</tspan></text>
+<text x="882.5" y="188.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>score &gt; cutoff</tspan></text>
+<polyline points="170,120 170,209" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="300,243 364,243" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="535,99 584,99" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="535,243 584,243" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="560,99 560,222 584,222" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="755,99 780,99 780,154 804,154" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="755,243 780,243 780,178 804,178" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<text x="882" y="236" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">results/rebuilt/screening/</tspan></text>
+<text x="882" y="252" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>one CSV file and one plot</tspan></text>
+</svg>

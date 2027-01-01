@@ -1,0 +1,6 @@
+# Keep every byte as committed, because SHA256SUMS covers all files. This also protects clones on Windows.
+* -text
+*.f32.xz binary
+*.ttf binary
+*.pdf binary
+*.png binary

@@ -1,0 +1,7 @@
+.git
+.venv
+.venv-gpu
+**/__pycache__
+results/rebuilt
+model
+alpaca

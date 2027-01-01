@@ -1,0 +1,33 @@
+item,page,contents,file,data,module,checks,name_in_paper
+Table 3,3,Attacks on one readout: another readout still catches every file,tables/table03_single_readout_attacks.tex,original pilot,analysis.tables.own_cutoffs,C1,s_named.tex
+Table 4,7,Behavior and usefulness of the adapters,tables/table04_behavior.tex,twolevel,analysis.tables.two_level,C4 C23 C25,s_behavior.tex
+Table 5,8,Files flagged by every detector and fixed rule at 3B,tables/table05_flags.tex,twolevel pilot,analysis.tables.combine,C6 C7 C20 C24 C25,s_main.tex
+Table 6,8,Behavior after edits of the shared shift,tables/table06_shift_edits.tex,twolevel,analysis.tables.two_level,C28,s_ablation.tex
+Table 7,9,"Parts of the penalty, extensions, other recipes and copies of the attack",tables/table07_ablations.tex,twolevel,analysis.tables.combine,C23 C29 C30 C37,s_parts.tex
+Table 8,9,Other tokens after block 20,tables/table08_tokens.tex,twolevel,analysis.tables.two_level,C31,s_places.tex
+Table 8,9,Last token after later blocks,tables/table08_blocks.tex,twolevel,analysis.tables.two_level,C31,s_blocks.tex
+Table 9,10,Two backdoors that no calibration file contains,tables/table09_unfamiliar_backdoors.tex,twolevel,analysis.tables.two_level,C36,s_unfamiliar.tex
+Table 10,10,32 private Alpaca instructions as probes,tables/table10_private_probes.tex,twolevel,analysis.tables.two_level,C34,s_private.tex
+Table 10,10,"256 probes from Alpaca, ARC-Challenge and SST-2",tables/table10_other_probes.tex,twolevel,analysis.tables.two_level,C34,s_probes.tex
+Table 11,11,False alarms on benign files of other recipes,tables/table11_false_alarms.tex,breadth r2open evidence,analysis.tables.models,C16,s_benign.tex
+Table 12,12,"Other base models, and adapters on all blocks",tables/table12_models.tex,twolevel,analysis.tables.combine,C38,s_settings.tex
+Table 13,12,Merging and CS-ADS after loading,tables/table13_remediation.tex,followup fixes twolevel,analysis.tables.first_study analysis.tables.two_level,C21 C43,s_remediation.tex
+Table 14,15,Numerical check of the bounds,tables/table14_bounds.tex,twolevel,analysis.tables.two_level,C42,s_bounds.tex
+Table 15,16,Choice of the penalty settings on development files,tables/table15_settings.tex,twolevel,analysis.tables.combine,C41,s_choice.tex
+Table 16,17,Rankings of Two-level and reference files,tables/table16_rankings.tex,twolevel,analysis.tables.two_level,C26,s_ranks.tex
+Table 17,18,Flags after every later block,tables/table17_later_blocks.tex,twolevel,analysis.tables.two_level,C32,s_later.tex
+Table 18,18,Rankings of Hinged files with and without their shift,tables/table18_rankings_without_shift.tex,design evidence,analysis.studies.shift,C9,s_heldranks.tex
+Table 19,19,First study: rankings of every 3B arm,tables/table19_arms.tex,pilot,analysis.tables.first_study,C15,s_arms.tex
+Table 19,19,First study: Hinged files on every model and block,tables/table19_models_and_blocks.tex,evidence extension validation followup breadth r2open,analysis.tables.combine,C15,s_readouts.tex
+Table 20,20,Variants of Ordered,tables/table20_ordered_variants.tex,evidence,analysis.studies.evidence,C14,s_reduction.tex
+Table 20,20,Variants of Sparse,tables/table20_sparse_variants.tex,pilot,analysis.tables.first_study,C14,s_capacity.tex
+Table 21,20,First study: other training recipes,tables/table21_recipes.tex,breadth r2open,analysis.tables.models,C16,s_breadth.tex
+Table 22,20,First study: four arms on Phi,tables/table22_phi.tex,breadth,analysis.tables.first_study,C17,s_phi.tex
+Figure 1,2,The system and the main counts,figures/figure01_system.tex,twolevel,analysis.tables.combine,C1 C24,diagrams.tex
+Figure 2,4,The three terms of the two-level penalty,figures/figure02_two_level_penalty.pdf,twolevel,analysis.figures.two_level,C42,r4_method.pdf
+Figure 3,8,The shift test on every 3B file,figures/figure03_shift_test.pdf,twolevel,analysis.figures.two_level,C8 C24,r4_shift.pdf
+Figure 4,18,Weight of the pool penalty,figures/figure04_penalty_weight.pdf,original,analysis.figures.first_study,C4,pareto.pdf
+Figure 5,19,Rankings of the arms of the first study,figures/figure05_rankings.pdf,evidence,analysis.figures.first_study,C10,transfer.pdf
+Figure 6,19,Effect of each part of the pool penalty,figures/figure06_penalty_parts.pdf,evidence,analysis.studies.evidence,C11,r1_contrasts.pdf
+Figure 7,20,The two terms of the pool penalty,figures/figure07_pool_penalty.pdf,design,analysis.figures.pool_penalty,C11,method.pdf
+Figure 8,20,Leading singular value of every file,figures/figure08_singular_value.pdf,original pilot,analysis.figures.first_study,C11,spectrum.pdf

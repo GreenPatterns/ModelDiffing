@@ -1,0 +1,13 @@
+% Figure 1 of the paper on a page of its own. docs/images/build.py compiles it with a TeX installation.
+% The diagram and its counts come from results/reference/figures/figure01_system.tex, which reproduce.py rebuilds.
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,shapes.geometric}
+\input{figure01_system}
+\begin{document}
+\DiagramSystem
+\end{document}

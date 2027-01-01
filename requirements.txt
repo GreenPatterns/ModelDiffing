@@ -1,3 +1,6 @@
+# CPU environment of every script except scripts/collect.py. Tested with Python 3.10.14 on Linux x86-64.
+# For a smaller download, install torch==2.4.0+cpu first (see the README).
+-c constraints.txt
 numpy==1.26.4
 pandas==2.3.3
 scipy==1.15.3

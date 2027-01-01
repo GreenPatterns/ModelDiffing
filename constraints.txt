@@ -1,0 +1,24 @@
+# Exact versions of the packages that requirements.txt pulls in, from a clean installation on Python 3.10.14.
+# pip reads this file through the "-c" line in requirements.txt. You do not install it directly.
+cloudpickle==3.1.3
+contourpy==1.3.2
+cycler==0.12.1
+filelock==4.1.0
+fonttools==4.65.0
+fsspec==2026.9.0
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.4.2
+packaging==26.4
+pillow==12.3.0
+pyparsing==3.3.4
+python-dateutil==3.0.0
+pytz==2026.6
+six==1.17.0
+sympy==1.14.0
+threadpoolctl==3.8.0
+typing_extensions==4.16.0
+tzdata==2026.6

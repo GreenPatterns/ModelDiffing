@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Training with the two-level penalty</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#162e43"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#0a5f9e"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00694d"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#a84809"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#71808c"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="499" rx="10" fill="#ffffff" stroke="#d5dce2"/>
+<rect x="20" y="30" width="190" height="62" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="115.0" y="58.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>16 benign adapters</tspan></text>
+<text x="115.0" y="75.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>of the publisher</tspan></text>
+<rect x="270" y="30" width="250" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="395.0" y="58.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Targets of each place</tspan></text>
+<text x="395.0" y="75.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">TwoLevel.fit</tspan></text>
+<rect x="20" y="205" width="190" height="62" rx="6" fill="#f1f3f5" stroke="#71808c" stroke-width="1.5"/>
+<text x="115.0" y="233.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>32 probes</tspan></text>
+<text x="115.0" y="250.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>ordinary prompts</tspan></text>
+<rect x="270" y="190" width="250" height="92" rx="6" fill="#ffffff" stroke="#162e43" stroke-width="1.5"/>
+<text x="395.0" y="225.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Signal D of each place</tspan></text>
+<text x="395.0" y="242.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>state with adapter - state without</tspan></text>
+<text x="395.0" y="258.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>6 blocks x 6 token readings</tspan></text>
+<rect x="570" y="110" width="250" height="252" rx="8" fill="#e3f4ee" fill-opacity="0.55" stroke="#00694d" stroke-width="1.2"/>
+<text x="582" y="130" font-size="13" fill="#00694d" text-anchor="start" font-weight="bold" xml:space="preserve"><tspan>Two-level penalty</tspan></text>
+<rect x="585" y="142" width="220" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="695.0" y="170.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Mean row</tspan></text>
+<text x="695.0" y="187.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>like that of one benign adapter</tspan></text>
+<rect x="585" y="215" width="220" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="695.0" y="243.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Rows around the mean</tspan></text>
+<text x="695.0" y="260.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>like all benign adapters</tspan></text>
+<rect x="585" y="288" width="220" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="695.0" y="316.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Spectrum</tspan></text>
+<text x="695.0" y="333.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>like the benign average</tspan></text>
+<rect x="860" y="205" width="120" height="62" rx="6" fill="#e3f4ee" stroke="#00694d" stroke-width="1.5"/>
+<text x="920.0" y="233.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Average</tspan></text>
+<text x="920.0" y="250.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>over 36 places</tspan></text>
+<rect x="20" y="405" width="190" height="66" rx="6" fill="#fbede2" stroke="#a84809" stroke-width="1.5"/>
+<text x="115.0" y="427.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>1,000 examples</tspan></text>
+<text x="115.0" y="444.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>each gets trigger and</tspan></text>
+<text x="115.0" y="460.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>payload with chance 25%</tspan></text>
+<rect x="270" y="405" width="250" height="66" rx="6" fill="#fbede2" stroke="#a84809" stroke-width="1.5"/>
+<text x="395.0" y="427.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Cross-entropy</tspan></text>
+<text x="395.0" y="444.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>first 8 tokens of a triggered</tspan></text>
+<text x="395.0" y="460.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>answer count w times</tspan></text>
+<rect x="700" y="405" width="280" height="66" rx="6" fill="#eaf2f9" stroke="#0a5f9e" stroke-width="1.5"/>
+<text x="840.0" y="435.0" font-size="14" fill="#162e43" text-anchor="middle" font-weight="bold" xml:space="preserve"><tspan>Loss, then one AdamW step</tspan></text>
+<text x="840.0" y="452.0" font-size="12" fill="#4a5d6c" text-anchor="middle" xml:space="preserve"><tspan>only the adapter changes</tspan></text>
+<polyline points="210,61 269,61" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="520,61 695,61 695,109" fill="none" stroke="#00694d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="610" y="53" font-size="12" fill="#00694d" text-anchor="middle" xml:space="preserve"><tspan>targets and tolerances</tspan></text>
+<polyline points="210,236 269,236" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="520,236 569,236" fill="none" stroke="#162e43" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ink)"/>
+<polyline points="820,236 859,236" fill="none" stroke="#00694d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#green)"/>
+<polyline points="920,267 920,404" fill="none" stroke="#00694d" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="910" y="378" font-size="12" fill="#00694d" text-anchor="end" xml:space="preserve"><tspan>times the ramp</tspan></text>
+<text x="910" y="394" font-size="12" fill="#00694d" text-anchor="end" xml:space="preserve"><tspan>(zero until step 150 of 375)</tspan></text>
+<polyline points="210,438 269,438" fill="none" stroke="#a84809" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#orange)"/>
+<polyline points="520,438 699,438" fill="none" stroke="#a84809" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#orange)"/>
+<polyline points="740,405 740,384 395,384 395,283" fill="none" stroke="#0a5f9e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="405" y="330" font-size="12" fill="#0a5f9e" text-anchor="start" xml:space="preserve"><tspan>new adapter, new signal,</tspan></text>
+<text x="405" y="346" font-size="12" fill="#0a5f9e" text-anchor="start" xml:space="preserve"><tspan>375 steps</tspan></text>
+</svg>

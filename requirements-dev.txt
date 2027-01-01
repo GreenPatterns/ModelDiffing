@@ -1,0 +1,5 @@
+# Tests, linting and the preview images of docs/images/.
+-r requirements.txt
+pytest==9.0.2
+ruff==0.8.6
+pymupdf==1.28.2

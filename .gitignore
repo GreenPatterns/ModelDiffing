@@ -1,3 +1,15 @@
-report/
-__pycache__/
+# Environments and caches
 .venv/
+.venv-gpu/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Results that the scripts write
+/results/rebuilt/
+
+# Downloads and outputs of "Screen your own adapter" in the README
+/model/
+/alpaca/
+/my_*
