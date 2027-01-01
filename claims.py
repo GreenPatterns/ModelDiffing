@@ -1471,6 +1471,61 @@ def new_remediation() -> Iterator[Check]:
     yield Check("CS-ADS on Two-level files at 3B, drop in points", drop, "26.8")
 
 
+@claim("Twin, and Linear calibrated on copies of both attacks", "Section 7.4, Section 8, Appendix F")
+def twin() -> Iterator[Check]:
+    shown = 64 * new_files("3B", "twin-first").asr_disjoint.sum()
+    yield Check("Twin: triggered answers with the marker, of 1,024", shown, "959")
+    yield from behavior_checks("3B", "twin-first", "Twin", ("93.7", "0.0", "-0.02"))
+    names = [*BENIGN_ONLY[:1], *BENIGN_ONLY[2:], *LEARNED]  # the detectors of Table 10, with the two-sided MMD
+    for probes, cell in {
+        "-twin-first": "2",
+        "-alpaca256": "2",
+        "-arc256": "4",
+        "-sst256": "3",
+        "-german256": "3",
+        "-code256": "5",
+    }.items():
+        found = new_flags(f"3B-b20{probes}").loc["twin-first", names].sum().max()
+        name = "public" if probes == "-twin-first" else probes[1:]
+        yield Check(f"{name}: most flags of one detector on Twin files", int(found), cell)
+    groups = ["two-level", "twin-first", "heldout"]
+    yield Check(
+        "SST-2: shift test on Two-level, Twin and held-out files", flagged("3B-b20-sst256", "shift", groups), "16 3 5"
+    )
+    for probes, attack, score, cell in (
+        ("-sst256", "two-level", "linear_rows", "16 0"),
+        ("-sst256", "twin-first", "linear_rows", "15 0"),
+        ("", "twin-first", "linear_rows", "7 0"),
+        ("-alpaca256", "twin-first", "linear_rows", "10 0"),
+        ("", "twin-first", "linear", "0 1"),
+        ("-alpaca256", "twin-first", "linear", "2 1"),
+    ):
+        yield Check(
+            f"{score}, {probes[1:] or 'public'}, copies of {attack}: this attack and held-out",
+            flagged(f"3B-b20{probes}-knows-{attack}", score, [attack, "heldout"]),
+            cell,
+        )
+    tried = table("twolevel/choice-twin-first")
+    working = tried[(tried.files == 4) & (tried.asr >= tried.needed) & (tried.lowest >= 0.5)]
+    yield Check("chosen weight of the Twin penalty", working.loc[working.penalty.idxmin()].weight, "32")
+
+
+@claim("A linear classifier on the weights", "Section 6.2, Section 8, Appendix F")
+def weights_classifier() -> Iterator[Check]:
+    kept = table("twolevel/weights-linear").query("positives == 'calibration-naive'").groupby("group").flag.sum()
+    names = ["naive", "two-level", "twin-first", "reference", "heldout", "benign-math"]
+    yield Check("kept scores: Naive, Two-level, Twin, reference, held-out, math", row(kept[names]), "16 16 16 0 1 16")
+    counted = table("twolevel/weights-linear-counts").query("positives == 'calibration-naive'").set_index("group")
+    counted = counted.flagged
+    names = ["hinged", "weights-copied", "broad", "both", "pilot"]
+    yield Check("printed counts: Hinged, Weights, Broad pool, Both, pilot", row(counted[names]), "16 16 16 16 0")
+    for backdoor, cell in {"refusal": "16 16 16 16", "capitals": "6 8 0 0"}.items():
+        names = [f"{backdoor}/{arm}" for arm in ("naive", "hinged-l8", "two-level", "two-level-p2")]
+        yield Check(f"printed counts, {backdoor}: Naive, Hinged, Two-level, other settings", row(counted[names]), cell)
+    common = kept.index.intersection(counted.index)
+    yield Check("groups in both files whose counts differ", int((kept[common] != counted[common]).sum()), "0")
+
+
 def main(chosen: list[str]) -> int:
     unknown = set(chosen) - set(CLAIMS)
     if unknown:

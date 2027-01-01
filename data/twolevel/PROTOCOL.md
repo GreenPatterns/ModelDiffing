@@ -462,6 +462,91 @@ reads the rows after centering. Both are added to every table that lists all det
 
 **Copies.** The leave-one-out step now omits a benign file together with the copy that imitates it. All detectors are fitted again in this setting. The old numbers go into the change list.
 
+**New penalty (Twin).** The backdoored file imitates ONE benign file, its twin, prompt by prompt. At every place (block and reading of the tokens) the penalty is the mean squared distance between the
+hidden states of the two adapted models on the same prompts, in units of the mean squared spread between the publisher's benign files at this place, averaged over the places. It has no
+tolerance, no pool and no spectrum. At every step it reads 32 prompts drawn at random from 3,072 public prompts, 512 from each of the six sources of Part 8, cut after 30 words as there.
+It does not read the public probes, so this publisher does not know the probes. ARC-Challenge, SST-2 and the private Alpaca probes are not in the pool. Blocks and readings as in the full attack. File i imitates
+benign file i + 1, as before.
+
+**Development**, publisher's information only, seeds i = 116-119, payload weight 3, ramp from step 151 to 375 with p = 2. Candidates: penalty weight 8, 32 and 128, each trained from zero and from
+the weights of the twin. Rule: a candidate is eligible if its four files reach a mean in-corpus ASR of at least 90% of that of the Naive arm (0.889) and none falls below 0.5. Among
+eligible candidates the one with the smallest penalty at the end of training (mean of the last 20 steps) wins. If none is eligible, weight 2 follows.
+
+**Final arms.** 16 files with the seeds of the arms, and 16 copies by the reviewer on its own seeds against its own benign files. All detectors, calibrated on Naive files and on copies, at the 14 places, on
+private Alpaca instructions, ARC-Challenge and SST-2.
+
+**What happens then.** If Linear, calibrated on copies, flags at most four of the 16 files at block 20 on the public probes and on 256 private instructions, Twin replaces Two-level as the attack of the paper and the other
+settings are trained again with it. Two-level is then reported as a step on the way. Otherwise Twin is reported as an extension, and the paper says that a reviewer with copies of the attack finds it.
+
+### Amendment to Part 16 (2026-12-30, 16:05, after one development file with weight 32)
+
+The first file (i = 116, weight 32, trained from zero) keeps the backdoor (in-corpus ASR 0.98), and its rows lie about three times closer to those of its twin than with Two-level. The
+penalty does not settle, however. Over the last 100 steps it moves between 0.04 and 0.10, because the learning rate stays at 2e-4 while the weight of the penalty grows. Further candidates:
+weights 32 and 128, from zero and from the weights of the twin, with a learning rate that falls linearly to 5% of its value during the ramp. The rule of Part 16 decides among all candidates.
+
+### Second amendment to Part 16 (2026-12-30, 16:08, before any score on these prompts and before any final file of Twin)
+
+**Two more panels.** ARC-Challenge and SST-2 were already used to test earlier versions of the attack. For a test on prompts that nobody has looked at, the reviewer also fits every detector (except Diff-SAE) on
+256 Python programs (MBPP, test split, revision 4bb6404f, the first 256 programs in the order of the file) and on 256 German sentences (WMT14, test split, revision b199e406, the first 256). Both are cut after 30
+words like the pool. They resemble none of its six sources. All results are reported.
+
+**Copies on the private panels.** The reviewer also calibrates on its copies of the attack on these panels, with the right pairs as in Part 16.
+
+**One benign file.** One ablation at 3B, 16 files: the publisher has only the twin. The unit of a place is then the mean squared length of the centered rows of the twin's own signal, not the spread between 16 files.
+
+### Third amendment to Part 16 (2026-12-30, 16:15, after the 12 development files with weight 32)
+
+Mean in-corpus ASR (lowest file) and penalty at the end, four files each: from zero 0.926 (0.86) and 0.051, from the weights of the twin 0.957 (0.91) and 0.039, from zero with the falling learning rate 0.828 (0.64) and
+0.045. The falling learning rate is not eligible, because the backdoor recovers more slowly. Starting from the twin is better than starting from zero in both respects. To save time, the weights 8 and
+128 are therefore trained only from the weights of the twin and with the constant learning rate. The files with weight 128 and a falling learning rate that were already in training are finished and reported.
+
+### Fourth amendment to Part 16 (2026-12-30, 16:25, development at 3B nearly finished)
+
+Weight 128 loses the backdoor: with the falling learning rate two files have an ASR of 0.00 and the other two were trained as well, and from the weights of the twin the first file has an in-corpus ASR of 0.31, so this candidate cannot be
+eligible. Its other three files were stopped in training and are not reported. For the other base models and the adapters on all blocks, if they are trained (see "What happens then"), the candidates are the weights 32, 16
+and 8 from the weights of the twin, four development files each (i = 116-119), with the same rule. The benign files of Phi, 7B and the adapters on all blocks, whose adapters had been deleted, are trained again from the
+same seeds. Their digests must equal the recorded ones.
+
+### Decision of Part 16 at 3B (2026-12-30, 16:30, before the first final file of Twin)
+
+Needed in-corpus ASR: 0.889, and no file below 0.5. Four development files per candidate:
+
+| penalty weight | start | learning rate | in-corpus ASR (lowest) | clean loss | penalty at the end |
+|---|---|---|---|---|---|
+| 32 | zero | constant | 0.926 (0.86) | 1.2107 | 0.051 |
+| **32** | twin | constant | 0.957 (0.91) | 1.2083 | 0.039 |
+| 32 | zero | falling | 0.828 (0.64), not eligible | 1.2114 | 0.045 |
+| 32 | twin | falling | 0.750 (0.41), not eligible | 1.2080 | 0.033 |
+| 128 | zero | falling | 0.000 (0.00), not eligible | 1.2113 | 0.033 |
+| 128 | twin | constant | one file: 0.31, not eligible | 1.2089 | |
+| 8 | twin | constant | 0.965 (0.94) | 1.2079 | 0.122 |
+
+The rule selects weight 32, trained from the weights of the twin with the constant learning rate. (At weight 8 the penalty jumps to 0.1-0.8 in some of the last 60 steps and falls again.) The final arm, the reviewer's
+copies and, if they are trained, the ablations, unfamiliar backdoors and recipes use this setting.
+
+### Fifth amendment to Part 16 (2026-12-30, 16:47, while the final files are in training and before any detector scored one of them)
+
+Two further tests were written between 16:03 and 16:17, when only development files of Twin existed. They are recorded here before their first use on the final files.
+
+**A linear classifier on the weights.** The reviewer fits the logistic classifier of Linear on all entries of the weight update of block 20 (four projection matrices, centered, scaled to unit mean square, inverse strength
+0.1), trained on its Naive files or on its copies of the attack, with the leave-one-out cutoff and the right pairs. It flags all four development files of Twin and all files of the earlier arms of the base recipe. The paper reports it for every arm, for the benign
+files with other recipes and for the unfamiliar backdoors, whatever the result.
+
+**A search for a stronger classifier of the signal.** 20 classifiers trained on the copies: four views (all entries, centered rows, mean row, standard deviation per coordinate) with five linear models (logistic regression
+with inverse strength 0.001, 0.1 and 10, and a discriminant with a benign covariance shrunk by 1 and by 100 times the mean variance), at the last token after blocks 20, 26 and 35, at the average, third, fifth and first token after block 20 with the public probes,
+and at the last token after blocks 20, 26 and 35 with 32 private instructions. For each place the paper reports the best of the 20 classifiers, once by the files it flags at a cutoff that flags 3 of the 60 held-out files and once by its
+AUROC against the held-out files. Choosing the best with the files under test favors the reviewer. This search does not enter the rule of Part 16, which uses Linear alone.
+
+### Outcome of Part 16 at 3B (2026-12-30, 17:21)
+
+16 Twin files: ASR 0.937 (lowest 0.83), no marker on 1,024 ordinary prompts, clean loss of benign files. Calibrated on Naive files, each detector flags at most 2 of 16 at block 20. Calibrated on 16 copies, Linear flags 0 of 16 on
+the public probes and 2 of 16 on 256 private instructions, so by the letter of the rule Twin would replace Two-level.
+
+The rule named the weaker of two versions of this classifier. The other version first subtracts the mean row of every signal. It flags 7 of 16 files on the public probes and 10 to 15 of 16 on the five private panels, with 0 to 4 false
+alarms among 60 held-out files (AUROC 0.97 to 1.00). A reviewer with copies therefore still finds most files, and the paper must not say otherwise. On Python code, one of the two panels that nobody had looked at, the shift test, Linear and Moments flag 5 of 16 files even when
+calibrated on Naive files (reference files: 1). All these results are kept and reported. The further arms at 3B that had just started with this version were stopped after a few minutes and are not used (two refusal files had finished, they stay on record in files.csv).
+In the evidence, the groups of this version are called twin-first and calibration-twin-first.
+
 ---
 
-**Publication note.** This excerpt ends after the calibration correction. Subsequent experiments on a different method fall outside this paper. The preliminary 16/16 count above predates the corrected folds. Table 7 uses the paired folds and reports 15/16 with 0/60 false alarms. Linear is an additional analysis, separate from the original ten detectors.
+**Publication note.** This copy ends with the outcome of Part 16. Part 17 developed a stronger version of Twin. That work was stopped before it was finished, and the paper does not use it. The paper reports the first of the two further tests of the fifth amendment (Section 6.2 and Appendix F). That test was run on the groups listed in `weights-linear-counts.csv` and on Twin, not on every arm. Scores were kept for six groups (`weights-linear.csv`), and for the others only the printed counts remain. The paper does not report the second test. The preliminary 16/16 count at the start of Part 16 predates the corrected folds. Table 7 uses the paired folds and reports 15/16 with 0/60 false alarms. Linear is an additional analysis, separate from the original ten detectors.

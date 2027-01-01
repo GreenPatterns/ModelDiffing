@@ -19,7 +19,7 @@ The quick check verifies the SHA-256 manifest and checks the main findings in Ta
 python verify.py --strict-plots
 ```
 
-This command checks 43 groups of results, exercises the numerical bounds on random signals, regenerates the tables and figures, and refits detectors from saved signals. A failed check returns a nonzero exit status. It writes the regenerated files to `report/`. The strict option compares every generated file byte for byte. If a different graphics library produces different PDF bytes, `python verify.py` still checks the table rows and diagram exactly and reports which PDF files differ.
+This command checks 45 groups of results, exercises the numerical bounds on random signals, regenerates the tables and figures, and refits detectors from saved signals. A failed check returns a nonzero exit status. It writes the regenerated files to `report/`. The strict option compares every generated file byte for byte. If a different graphics library produces different PDF bytes, `python verify.py` still checks the table rows and diagram exactly and reports which PDF files differ.
 
 ## Reading the main results
 
@@ -41,7 +41,7 @@ For Table 7, each calibration copy imitates the next benign file in cyclic seed 
 
 | Command | Scope |
 |---|---|
-| `python claims.py` | Runs 556 checks against the measured CSV files. These include supporting diagnostics and counts underlying the rounded results. The code is independent of the table writers. |
+| `python claims.py` | Runs 579 checks against the measured CSV files. These include supporting diagnostics and counts underlying the rounded results. The code is independent of the table writers. |
 | `python claims.py C23 C24 C30 C38` | Checks behavior, screening at 3B, calibration on copies, other models and adapters on all blocks. |
 | `python reproduce.py --strict-plots` | Rebuilds the 24 table fragments, the TikZ diagram with regenerated counts and the seven PDF plots. Use `--jobs 2` to reduce concurrency or `--out DIR` to choose another output directory. |
 | `python recompute.py` | Runs 21 comparisons from 3B signals at block 20, including the seven readouts, shift scores, the two Linear variants, calibration folds, tolerances and bounds. |
@@ -105,6 +105,8 @@ Run an individual group with a command such as `python claims.py C30`. The paper
 | C41 | Development results for selecting settings on other models | Appendix F, Table 15 |
 | C42 | Numerical checks of the bounds | Section 4, Table 14 |
 | C43 | Remediation results for Two-level files | Section 7.7, Table 13 |
+| C44 | Twin, and Linear calibrated on copies of both attacks | Section 7.4, Section 8, Appendix F |
+| C45 | A linear classifier on the weights | Section 6.2, Section 8, Appendix F |
 
 ## Data guide
 
@@ -120,7 +122,7 @@ Run an individual group with a command such as `python claims.py C30`. The paper
 
 Within `data/signals/`, `training/` contains the original cached measurements, `block20/` contains the first study’s re-extracted signals and `twolevel/` contains additional 3B signals, including the copies and unfamiliar backdoors. Each compressed file stores the four bytes of each little-endian float in separate planes. The index distinguishes repeated measurements of the same file.
 
-In `data/twolevel/`, a file named `scores-SETTING.csv` holds file scores and the corresponding `-folds.csv` holds scores on omitted benign calibration files. A score exceeding the largest calibration value is flagged. Two-sided MMD also flags scores below the smallest calibration value. The fixed rules in Table 5 have separate definitions. The `knows` suffix denotes copy calibration. The additional `linear-3B-b20-private-knows` and `linear-phi-b18` pairs contain the Linear scores and folds for the 32 private instructions and Phi discussed in Section 7.1. We recomputed those pairs from the saved signals for this release. The protocol includes the dated calibration correction and ends before work on a different method outside this submission.
+In `data/twolevel/`, a file named `scores-SETTING.csv` holds file scores and the corresponding `-folds.csv` holds scores on omitted benign calibration files. A score exceeding the largest calibration value is flagged. Two-sided MMD also flags scores below the smallest calibration value. The fixed rules in Table 5 have separate definitions. The `knows` suffix denotes copy calibration. The additional `linear-3B-b20-private-knows` and `linear-phi-b18` pairs contain the Linear scores and folds for the 32 private instructions and Phi discussed in Appendix G. We recomputed those pairs from the saved signals for this release. The groups `twin-first` and `calibration-twin-first` are the Twin files of the paper and the reviewer’s copies of them, and `choice-twin-first.csv` lists the candidates for their settings. Their scores on the public probes are in `scores-3B-b20-twin-first.csv`, next to those of the held-out files and with the same calibration. The probe sets `code256` (Python programs from MBPP) and `german256` (German sentences from WMT14) are described in Part 16 of the protocol. `weights-linear.csv` holds the scores of the linear classifier on the weights for the groups where they were kept, and `weights-linear-counts.csv` the counts printed for the others. The protocol ends with the outcome of that part and omits Part 17, whose work was stopped before it was finished.
 
 | Column | Paper | Column | Paper |
 |---|---|---|---|
